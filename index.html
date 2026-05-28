@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript en 45 Minutos — Demo Interactiva</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Barra de progreso de la clase -->
+    <div class="class-progress">
+        <div class="progress-track">
+            <div class="progress-fill" id="classProgress"></div>
+        </div>
+        <div class="progress-labels">
+            <span>0 min</span>
+            <span id="timerDisplay">45:00</span>
+            <span>45 min</span>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <!-- HEADER -->
+        <header class="main-head">
+            <div class="logo"><i class="fa-solid fa-graduation-cap"></i> Diseño Web |<span>SA08 - Interactividad con JavaScript <i class="fab fa-js"></i></span></div>
+            <div class="class-info">
+                <span class="badge-live"><i class="fa-solid fa-user"></i>DOCENTE | Henry Alvarez Aquije</span>
+                <span class="badge-live"><span class="live-dot"></span> EN VIVO</span>
+                <span class="student-count"><i class="fas fa-users"></i> <span id="studentCount">24</span> estudiantes</span>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN DE MÓDULOS -->
+        <nav class="main-nav" id="mainNav">
+            <div class="nav-header">Módulos de la clase</div>
+            <ul>
+                <li><a href="#mod1" class="nav-link active" data-step="1">
+                    <span class="step-num">1</span>
+                    <div class="step-info">
+                        <span class="step-title">¿Qué es JS?</span>
+                        <span class="step-time">0-5 min</span>
+                    </div>
+                </a></li>
+                <li><a href="#mod2" class="nav-link" data-step="2">
+                    <span class="step-num">2</span>
+                    <div class="step-info">
+                        <span class="step-title">Variables y Tipos</span>
+                        <span class="step-time">5-12 min</span>
+                    </div>
+                </a></li>
+                <li><a href="#mod3" class="nav-link" data-step="3">
+                    <span class="step-num">3</span>
+                    <div class="step-info">
+                        <span class="step-title">Funciones</span>
+                        <span class="step-time">12-20 min</span>
+                    </div>
+                </a></li>
+                <li><a href="#mod4" class="nav-link" data-step="4">
+                    <span class="step-num">4</span>
+                    <div class="step-info">
+                        <span class="step-title">Eventos del DOM</span>
+                        <span class="step-time">20-30 min</span>
+                    </div>
+                </a></li>
+                <li><a href="#mod5" class="nav-link" data-step="5">
+                    <span class="step-num">5</span>
+                    <div class="step-info">
+                        <span class="step-title">Manipulación DOM</span>
+                        <span class="step-time">30-38 min</span>
+                    </div>
+                </a></li>
+                <li><a href="#mod6" class="nav-link" data-step="6">
+                    <span class="step-num">6</span>
+                    <div class="step-info">
+                        <span class="step-title">Proyecto Final</span>
+                        <span class="step-time">38-45 min</span>
+                    </div>
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="content" id="contentArea">
+
+            <!-- Toast Container -->
+            <div id="toastContainer" class="toast-container"></div>
+
+            <!-- ==================== MÓDULO 1: ¿Qué es JS? ==================== -->
+            <section class="module" id="mod1" data-step="1">
+                <div class="module-header">
+                    <span class="module-badge">Módulo 1</span>
+                    <h2><i class="fab fa-js"></i> ¿Qué es JavaScript?</h2>
+                </div>
+
+                <div class="demo-box">
+                    <p class="demo-intro">JavaScript es el lenguaje de programación de la web. A diferencia de HTML (estructura) y CSS (diseño), <strong>JS añade comportamiento e interacción</strong> a las páginas.</p>
+
+                    <div class="comparison-grid">
+                        <div class="comp-card html-card">
+                            <i class="fab fa-html5"></i>
+                            <h4>HTML</h4>
+                            <p>"Esto es un botón"</p>
+                            <code>&lt;button&gt;Click&lt;/button&gt;</code>
+                        </div>
+                        <div class="comp-card css-card">
+                            <i class="fab fa-css3-alt"></i>
+                            <h4>CSS</h4>
+                            <p>"El botón es azul"</p>
+                            <code>button { color: blue; }</code>
+                        </div>
+                        <div class="comp-card js-card active-card">
+                            <i class="fab fa-js"></i>
+                            <h4>JavaScript</h4>
+                            <p>"El botón hace algo"</p>
+                            <code>button.onclick = alert('Hola!');</code>
+                        </div>
+                    </div>
+
+                    <div class="interactive-demo">
+                        <h4><i class="fas fa-hand-pointer"></i> Prueba tu primer código JS:</h4>
+                        <p>Escribe tu nombre y presiona el botón para ver JavaScript en acción:</p>
+                        <div class="input-group">
+                            <input type="text" id="firstNameInput" placeholder="Escribe tu nombre..." maxlength="20">
+                            <button id="btnGreet" class="btn-primary"><i class="fas fa-play"></i> Saludar</button>
+                        </div>
+                        <div class="output-box" id="greetOutput">
+                            <span class="output-placeholder">El resultado aparecerá aquí...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MÓDULO 2: Variables y Tipos ==================== -->
+            <section class="module" id="mod2" data-step="2">
+                <div class="module-header">
+                    <span class="module-badge">Módulo 2</span>
+                    <h2><i class="fas fa-cube"></i> Variables y Tipos de Datos</h2>
+                </div>
+
+                <div class="demo-box">
+                    <p class="demo-intro">Las variables son "cajas" donde guardamos datos. En JS moderno usamos <code>let</code> y <code>const</code>.</p>
+
+                    <div class="code-playground">
+                        <div class="playground-editor">
+                            <div class="editor-header">
+                                <span class="editor-title"><i class="fas fa-code"></i> Editor interactivo</span>
+                                <button class="btn-run" id="btnRunVar"><i class="fas fa-play"></i> Ejecutar</button>
+                            </div>
+                            <div class="editor-body">
+                                <div class="line-numbers">
+                                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                                </div>
+                                <textarea id="varEditor" spellcheck="false">let nombre = "Ana";
+let edad = 20;
+let esEstudiante = true;
+let notas = [15, 18, 14, 20];
+console.log(nombre + " tiene " + edad + " años");</textarea>
+                            </div>
+                        </div>
+                        <div class="playground-console">
+                            <div class="console-header"><i class="fas fa-terminal"></i> Consola</div>
+                            <div class="console-body" id="varConsole">
+                                <span class="console-prompt">> Presiona "Ejecutar" para ver el resultado...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="type-explorer">
+                        <h4><i class="fas fa-search"></i> Explorador de Tipos</h4>
+                        <p>Haz clic en cada tipo para ver ejemplos:</p>
+                        <div class="type-cards">
+                            <div class="type-card" data-type="string">
+                                <div class="type-icon">"ABC"</div>
+                                <span class="type-name">String</span>
+                                <span class="type-desc">Texto</span>
+                            </div>
+                            <div class="type-card" data-type="number">
+                                <div class="type-icon">42</div>
+                                <span class="type-name">Number</span>
+                                <span class="type-desc">Número</span>
+                            </div>
+                            <div class="type-card" data-type="boolean">
+                                <div class="type-icon">true</div>
+                                <span class="type-name">Boolean</span>
+                                <span class="type-desc">Sí/No</span>
+                            </div>
+                            <div class="type-card" data-type="array">
+                                <div class="type-icon">[1,2,3]</div>
+                                <span class="type-name">Array</span>
+                                <span class="type-desc">Lista</span>
+                            </div>
+                            <div class="type-card" data-type="object">
+                                <div class="type-icon">{"a":1}</div>
+                                <span class="type-name">Object</span>
+                                <span class="type-desc">Objeto</span>
+                            </div>
+                        </div>
+                        <div class="type-detail" id="typeDetail">
+                            <p class="type-hint"><i class="fas fa-arrow-up"></i> Selecciona un tipo arriba para ver detalles</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MÓDULO 3: Funciones ==================== -->
+            <section class="module" id="mod3" data-step="3">
+                <div class="module-header">
+                    <span class="module-badge">Módulo 3</span>
+                    <h2><i class="fas fa-function"></i> Funciones</h2>
+                </div>
+
+                <div class="demo-box">
+                    <p class="demo-intro">Las funciones son bloques de código reutilizables. Reciben <strong>parámetros</strong> (entradas) y devuelven un <strong>resultado</strong> (salida).</p>
+
+                    <div class="function-visual">
+                        <div class="func-box">
+                            <div class="func-inputs">
+                                <div class="input-pill" id="funcInputA" contenteditable="true">5</div>
+                                <span class="func-op">+</span>
+                                <div class="input-pill" id="funcInputB" contenteditable="true">3</div>
+                            </div>
+                            <div class="func-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="func-processor">
+                                <div class="func-name">sumar(a, b)</div>
+                                <div class="func-code">return a + b;</div>
+                            </div>
+                            <div class="func-arrow"><i class="fas fa-arrow-right"></i></div>
+                            <div class="func-output" id="funcOutput">8</div>
+                        </div>
+                        <button class="btn-primary" id="btnRunFunc"><i class="fas fa-play"></i> Ejecutar función</button>
+                    </div>
+
+                    <div class="function-challenges">
+                        <h4><i class="fas fa-trophy"></i> Mini Retos</h4>
+                        <div class="challenge-list">
+                            <div class="challenge-item" data-challenge="1">
+                                <div class="challenge-status"><i class="far fa-circle"></i></div>
+                                <div class="challenge-text">
+                                    <strong>Reto 1:</strong> Crea una función <code>duplicar(x)</code> que devuelva el doble de un número.
+                                </div>
+                                <button class="btn-challenge" data-answer="1">Ver solución</button>
+                            </div>
+                            <div class="challenge-item" data-challenge="2">
+                                <div class="challenge-status"><i class="far fa-circle"></i></div>
+                                <div class="challenge-text">
+                                    <strong>Reto 2:</strong> Crea una función <code>esMayor(edad)</code> que devuelva <code>true</code> si edad >= 18.
+                                </div>
+                                <button class="btn-challenge" data-answer="2">Ver solución</button>
+                            </div>
+                            <div class="challenge-item" data-challenge="3">
+                                <div class="challenge-status"><i class="far fa-circle"></i></div>
+                                <div class="challenge-text">
+                                    <strong>Reto 3:</strong> Crea una función <code>saludar(nombre)</code> que devuelva "Hola, [nombre]!".
+                                </div>
+                                <button class="btn-challenge" data-answer="3">Ver solución</button>
+                            </div>
+                        </div>
+                        <div class="challenge-answer" id="challengeAnswer"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MÓDULO 4: Eventos del DOM ==================== -->
+            <section class="module" id="mod4" data-step="4">
+                <div class="module-header">
+                    <span class="module-badge">Módulo 4</span>
+                    <h2><i class="fas fa-mouse-pointer"></i> Eventos del DOM</h2>
+                </div>
+
+                <div class="demo-box">
+                    <p class="demo-intro">Los <strong>eventos</strong> son "señales" que el navegador envía cuando el usuario interactúa: hace clic, escribe, mueve el mouse, etc.</p>
+
+                    <div class="event-lab">
+                        <h4><i class="fas fa-flask"></i> Laboratorio de Eventos</h4>
+                        <p>Interactúa con los elementos de abajo y observa qué eventos se disparan:</p>
+
+                        <div class="event-targets">
+                            <div class="event-target" id="eventBox" tabindex="0">
+                                <i class="fas fa-hand-pointer"></i>
+                                <span>Haz clic aquí</span>
+                            </div>
+                            <input type="text" class="event-input" id="eventInput" placeholder="Escribe algo...">
+                            <div class="event-slider">
+                                <input type="range" id="eventRange" min="0" max="100" value="50">
+                                <span id="rangeValue">50</span>
+                            </div>
+                        </div>
+
+                        <div class="event-monitor">
+                            <div class="monitor-header">
+                                <i class="fas fa-broadcast-tower"></i> Monitor de Eventos
+                                <button class="btn-clear" id="btnClearEvents"><i class="fas fa-trash"></i> Limpiar</button>
+                            </div>
+                            <div class="monitor-body" id="eventMonitor">
+                                <div class="monitor-line system">
+                                    <span class="timestamp">--:--:--</span>
+                                    <span class="event-name">Sistema</span>
+                                    <span class="event-desc">Laboratorio listo. Interactúa con los elementos.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-cheat-sheet">
+                        <h4><i class="fas fa-book"></i> Eventos más comunes</h4>
+                        <div class="cheat-grid">
+                            <div class="cheat-item"><code>click</code><span>Clic del mouse</span></div>
+                            <div class="cheat-item"><code>dblclick</code><span>Doble clic</span></div>
+                            <div class="cheat-item"><code>mouseover</code><span>Mouse entra</span></div>
+                            <div class="cheat-item"><code>mouseout</code><span>Mouse sale</span></div>
+                            <div class="cheat-item"><code>keydown</code><span>Tecla presionada</span></div>
+                            <div class="cheat-item"><code>keyup</code><span>Tecla liberada</span></div>
+                            <div class="cheat-item"><code>input</code><span>Valor cambia</span></div>
+                            <div class="cheat-item"><code>submit</code><span>Formulario enviado</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MÓDULO 5: Manipulación del DOM ==================== -->
+            <section class="module" id="mod5" data-step="5">
+                <div class="module-header">
+                    <span class="module-badge">Módulo 5</span>
+                    <h2><i class="fas fa-wrench"></i> Manipulación del DOM</h2>
+                </div>
+
+                <div class="demo-box">
+                    <p class="demo-intro">El <strong>DOM</strong> (Document Object Model) es la representación en JS de tu HTML. Podemos <strong>leer, modificar, crear y eliminar</strong> elementos.</p>
+
+                    <div class="dom-playground">
+                        <div class="dom-preview">
+                            <div class="preview-header">
+                                <span><i class="fas fa-eye"></i> Vista previa del DOM</span>
+                                <span class="element-count" id="elementCount">3 elementos</span>
+                            </div>
+                            <div class="preview-body" id="domPreview">
+                                <div class="dom-item" data-id="1">
+                                    <span class="item-text">Elemento 1</span>
+                                    <div class="item-actions">
+                                        <button class="btn-item-edit" title="Editar"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-item-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="dom-item" data-id="2">
+                                    <span class="item-text">Elemento 2</span>
+                                    <div class="item-actions">
+                                        <button class="btn-item-edit" title="Editar"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-item-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="dom-item" data-id="3">
+                                    <span class="item-text">Elemento 3</span>
+                                    <div class="item-actions">
+                                        <button class="btn-item-edit" title="Editar"><i class="fas fa-pen"></i></button>
+                                        <button class="btn-item-delete" title="Eliminar"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dom-controls">
+                            <h5><i class="fas fa-sliders-h"></i> Controles del DOM</h5>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-plus-circle"></i> Crear elemento</label>
+                                <div class="control-row">
+                                    <input type="text" id="newItemText" placeholder="Texto del nuevo elemento...">
+                                    <button class="btn-control" id="btnAddItem"><i class="fas fa-plus"></i> Agregar</button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-palette"></i> Cambiar color de fondo</label>
+                                <div class="color-picker">
+                                    <button class="color-btn" data-color="#3b82f6" style="background:#3b82f6"></button>
+                                    <button class="color-btn" data-color="#10b981" style="background:#10b981"></button>
+                                    <button class="color-btn" data-color="#f59e0b" style="background:#f59e0b"></button>
+                                    <button class="color-btn" data-color="#ef4444" style="background:#ef4444"></button>
+                                    <button class="color-btn" data-color="#8b5cf6" style="background:#8b5cf6"></button>
+                                    <button class="color-btn" data-color="#ec4899" style="background:#ec4899"></button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-font"></i> Cambiar tamaño de texto</label>
+                                <div class="control-row">
+                                    <button class="btn-control" id="btnFontDown"><i class="fas fa-minus"></i> Pequeño</button>
+                                    <button class="btn-control" id="btnFontUp"><i class="fas fa-plus"></i> Grande</button>
+                                </div>
+                            </div>
+
+                            <div class="control-group">
+                                <label><i class="fas fa-magic"></i> Efectos especiales</label>
+                                <div class="control-row">
+                                    <button class="btn-control" id="btnShuffle"><i class="fas fa-random"></i> Mezclar</button>
+                                    <button class="btn-control" id="btnSort"><i class="fas fa-sort-alpha-down"></i> Ordenar</button>
+                                    <button class="btn-control danger" id="btnClearAll"><i class="fas fa-trash-alt"></i> Limpiar todo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dom-code-reveal">
+                        <h5><i class="fas fa-code"></i> Código JS equivalente</h5>
+                        <pre id="domCodeReveal"><code>// JavaScript manipula el DOM así:
+const preview = document.getElementById('domPreview');
+const nuevo = document.createElement('div');
+nuevo.className = 'dom-item';
+nuevo.innerHTML = '&lt;span&gt;Elemento nuevo&lt;/span&gt;';
+preview.appendChild(nuevo);</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MÓDULO 6: Proyecto Final ==================== -->
+            <section class="module" id="mod6" data-step="6">
+                <div class="module-header">
+                    <span class="module-badge final">Módulo 6</span>
+                    <h2><i class="fas fa-rocket"></i> Proyecto Final: Lista de Tareas</h2>
+                </div>
+
+                <div class="demo-box">
+                    <p class="demo-intro">¡Aplica todo lo aprendido! Crea, completa y elimina tareas usando <strong>variables, funciones, eventos y manipulación del DOM</strong>.</p>
+
+                    <div class="todo-app">
+                        <div class="todo-header">
+                            <div class="todo-stats">
+                                <div class="stat-box">
+                                    <span class="stat-num" id="totalTasks">0</span>
+                                    <span class="stat-label">Total</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-num" id="doneTasks">0</span>
+                                    <span class="stat-label">Completadas</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-num" id="pendingTasks">0</span>
+                                    <span class="stat-label">Pendientes</span>
+                                </div>
+                            </div>
+                            <div class="todo-progress">
+                                <div class="todo-progress-bar">
+                                    <div class="todo-progress-fill" id="todoProgressFill" style="width:0%"></div>
+                                </div>
+                                <span id="todoProgressText">0% completado</span>
+                            </div>
+                        </div>
+
+                        <div class="todo-input-area">
+                            <input type="text" id="todoInput" placeholder="¿Qué necesitas hacer? (Ej: Estudiar JS)" maxlength="50">
+                            <select id="todoPriority">
+                                <option value="normal">Normal</option>
+                                <option value="alta">🔥 Alta</option>
+                                <option value="baja">🌱 Baja</option>
+                            </select>
+                            <button id="btnAddTodo" class="btn-primary"><i class="fas fa-plus"></i> Agregar</button>
+                        </div>
+
+                        <div class="todo-filters">
+                            <button class="filter-btn active" data-filter="all">Todas</button>
+                            <button class="filter-btn" data-filter="pending">Pendientes</button>
+                            <button class="filter-btn" data-filter="done">Completadas</button>
+                        </div>
+
+                        <ul class="todo-list" id="todoList">
+                            <li class="todo-empty">
+                                <i class="fas fa-clipboard-list"></i>
+                                <p>No hay tareas aún. ¡Agrega tu primera tarea arriba!</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="project-summary">
+                        <h4><i class="fas fa-graduation-cap"></i> ¿Qué usamos en este proyecto?</h4>
+                        <div class="summary-tags">
+                            <span class="tag"><i class="fas fa-cube"></i> Variables (let, const)</span>
+                            <span class="tag"><i class="fas fa-function"></i> Funciones</span>
+                            <span class="tag"><i class="fas fa-mouse-pointer"></i> Eventos (click, submit)</span>
+                            <span class="tag"><i class="fas fa-wrench"></i> DOM (create, append, remove)</span>
+                            <span class="tag"><i class="fas fa-filter"></i> Array methods (filter)</span>
+                            <span class="tag"><i class="fas fa-percentage"></i> Cálculos matemáticos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Botones de navegación entre módulos -->
+            <div class="module-nav">
+                <button class="btn-nav" id="btnPrev" disabled><i class="fas fa-chevron-left"></i> Anterior</button>
+                <span class="module-indicator" id="moduleIndicator">Módulo 1 de 6</span>
+                <button class="btn-nav" id="btnNext">Siguiente <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+
+        <!-- SIDEBAR -->
+        <aside class="side">
+            <div class="side-section">
+                <h3><i class="fas fa-chalkboard-teacher"></i> Recursos de Clase</h3>
+                <div class="resource-list">
+                    <a href="#" class="resource-item" id="resCheatSheet">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Cheatsheet JS</span>
+                    </a>
+                    <a href="#" class="resource-item" id="resExercises">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Ejercicios extra</span>
+                    </a>
+                    <a href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" class="resource-item">
+                        <i class="fas fa-book"></i>
+                        <span>MDN JavaScript</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="side-section">
+                <h3><i class="fas fa-tachometer-alt"></i> Tu Progreso</h3>
+                <div class="progress-ring-wrapper">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring-bg" cx="60" cy="60" r="52"/>
+                        <circle class="progress-ring-fill" id="progressRing" cx="60" cy="60" r="52"/>
+                    </svg>
+                    <div class="progress-ring-text">
+                        <span id="progressPercent">0%</span>
+                        <small>completado</small>
+                    </div>
+                </div>
+                <div class="checkpoint-list" id="checkpointList">
+                    <div class="checkpoint" data-check="1"><i class="far fa-circle"></i> Módulo 1 visto</div>
+                    <div class="checkpoint" data-check="2"><i class="far fa-circle"></i> Módulo 2 visto</div>
+                    <div class="checkpoint" data-check="3"><i class="far fa-circle"></i> Módulo 3 visto</div>
+                    <div class="checkpoint" data-check="4"><i class="far fa-circle"></i> Módulo 4 visto</div>
+                    <div class="checkpoint" data-check="5"><i class="far fa-circle"></i> Módulo 5 visto</div>
+                    <div class="checkpoint" data-check="6"><i class="far fa-circle"></i> Proyecto final</div>
+                </div>
+            </div>
+
+            <div class="side-section">
+                <h3><i class="fas fa-question-circle"></i> Preguntas Frecuentes</h3>
+                <div class="faq-list" id="faqList">
+                    <div class="faq-item">
+                        <button class="faq-question">¿JS y Java son lo mismo? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">No. Son lenguajes completamente diferentes. JavaScript fue creado para navegadores; Java es un lenguaje de propósito general.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">¿Necesito instalar algo? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">¡No! JavaScript funciona en cualquier navegador moderno. Solo necesitas un editor de texto y un navegador.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">¿Dónde escribo el código JS? <i class="fas fa-chevron-down"></i></button>
+                        <div class="faq-answer">Puedes usar la etiqueta &lt;script&gt; en HTML, un archivo .js externo, o la consola del navegador (F12 > Console).</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p class="footer-title"><i class="fas fa-laptop-code"></i> Arquitectura de Plataformas y Servicios de TI</p>
+            <p class="footer-sub">Instituto Luis Felipe de las Casas Grieve — 2026</p>
+            <p class="footer-sub">- Henry Alvarez Aquije -</p>
+            <div class="footer-tip">
+                <i class="fas fa-lightbulb"></i> <strong>Tip:</strong> Presiona <kbd>F12</kbd> → <kbd>Console</kbd> para experimentar con JS en cualquier página.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal para cheatsheet -->
+    <div id="cheatModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-code"></i> Cheatsheet JavaScript</h3>
+                <button class="modal-close" id="closeCheat"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="cheat-section">
+                    <h4>Variables</h4>
+                    <pre><code>let nombre = "Ana";      // mutable
+const PI = 3.1416;       // inmutable
+var antiguo = "evitar";  // obsoleto</code></pre>
+                </div>
+                <div class="cheat-section">
+                    <h4>Funciones</h4>
+                    <pre><code>function saludar(nombre) {
+  return "Hola, " + nombre;
+}
+
+// Arrow function
+const duplicar = (x) => x * 2;</code></pre>
+                </div>
+                <div class="cheat-section">
+                    <h4>Condicionales</h4>
+                    <pre><code>if (edad >= 18) {
+  console.log("Mayor de edad");
+} else {
+  console.log("Menor de edad");
+}</code></pre>
+                </div>
+                <div class="cheat-section">
+                    <h4>Arrays</h4>
+                    <pre><code>const frutas = ["manzana", "pera"];
+frutas.push("uva");        // agregar
+frutas.pop();              // eliminar último
+frutas.forEach(f => console.log(f));</code></pre>
+                </div>
+                <div class="cheat-section">
+                    <h4>DOM Básico</h4>
+                    <pre><code>// Seleccionar
+document.getElementById("id");
+document.querySelector(".clase");
+
+// Modificar
+elemento.textContent = "Nuevo texto";
+elemento.style.color = "red";
+
+// Eventos
+elemento.addEventListener("click", funcion);</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ejercicios -->
+    <div id="exerciseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-dumbbell"></i> Ejercicios Extra</h3>
+                <button class="modal-close" id="closeExercise"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="exercise-item">
+                    <span class="ex-num">1</span>
+                    <div class="ex-text">
+                        <strong>Conversor de temperatura</strong>
+                        <p>Crea una función que convierta Celsius a Fahrenheit: <code>F = (C × 9/5) + 32</code></p>
+                    </div>
+                </div>
+                <div class="exercise-item">
+                    <span class="ex-num">2</span>
+                    <div class="ex-text">
+                        <strong>Calculadora simple</strong>
+                        <p>Crea funciones para sumar, restar, multiplicar y dividir dos números.</p>
+                    </div>
+                </div>
+                <div class="exercise-item">
+                    <span class="ex-num">3</span>
+                    <div class="ex-text">
+                        <strong>Contador de clicks</strong>
+                        <p>Crea un botón que cuente cuántas veces ha sido presionado.</p>
+                    </div>
+                </div>
+                <div class="exercise-item">
+                    <span class="ex-num">4</span>
+                    <div class="ex-text">
+                        <strong>Cambiar tema</strong>
+                        <p>Crea un botón que cambie entre modo claro y oscuro de una página.</p>
+                    </div>
+                </div>
+                <div class="exercise-item">
+                    <span class="ex-num">5</span>
+                    <div class="ex-text">
+                        <strong>Validar email</strong>
+                        <p>Crea una función que verifique si un texto tiene formato de email válido.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
